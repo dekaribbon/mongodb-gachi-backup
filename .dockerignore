@@ -1,0 +1,7 @@
+.git
+PLAN.md
+README.md
+compose.example.yml
+*_test.go
+*.tar.zst
+*.tmp

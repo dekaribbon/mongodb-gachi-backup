@@ -1,0 +1,12 @@
+# Binaries / build outputs
+/mongodb-gachi-backup
+*.tar.zst
+
+# Local environment / secrets
+.env
+backup.env
+*.local
+
+# Local runtime state / work dirs
+/state/
+/work/

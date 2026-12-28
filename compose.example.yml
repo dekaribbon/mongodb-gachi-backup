@@ -1,0 +1,20 @@
+# Docker Compose integration example for GROWI stack.
+# Normal `docker compose up -d` will NOT start this service because of `profiles: ["backup"]`.
+# Run manually or from systemd timer with:
+#   docker compose run --rm backup
+
+services:
+  backup:
+    build:
+      context: ./mongodb-gachi-backup
+    profiles: ["backup"]
+    restart: "no"
+    env_file:
+      - ./backup.env
+    volumes:
+      - backup_state:/state
+      - backup_work:/work
+
+volumes:
+  backup_state:
+  backup_work:
